@@ -15,9 +15,9 @@ while [[ $# -gt 0 ]]; do
 done
 
 require_bins mpv socat zbarimg
-ensure_store
+load_store
 
-tmp="$(mktemp -d)"
+tmp="$(private_tmpdir)"
 sock="$tmp/mpv.sock"
 mpv_pid=""
 cleanup() {
@@ -47,7 +47,7 @@ for _ in $(seq 1 50); do
 done
 [[ -S "$sock" ]] || die "mpv failed to open $DEVICE (device busy?)"
 
-existing=$(wc -l < "$OTP_STORE" | tr -d ' ')
+existing=$(store_lines | wc -l | tr -d ' ')
 new=0
 
 cat <<EOF

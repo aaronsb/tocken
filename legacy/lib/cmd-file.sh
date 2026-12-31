@@ -9,7 +9,7 @@ case "${1:-}" in
 esac
 
 require_bins zbarimg
-ensure_store
+load_store
 
 img="$1"
 [[ -f "$img" ]] || die "not a file: $img"

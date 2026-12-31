@@ -35,7 +35,7 @@ done
 [[ -n "$FILTER" ]] || die "filter required (use 'otp show' to list entries)"
 
 require_bins oathtool
-ensure_store
+load_store
 
 matches=()
 while IFS= read -r uri; do
@@ -47,7 +47,7 @@ while IFS= read -r uri; do
     matches+=("$uri"$'\t'"$label")
   fi
   shopt -u nocasematch
-done < "$OTP_STORE"
+done < <(store_lines)
 
 if [[ ${#matches[@]} -eq 0 ]]; then
   die "no entries matching '$FILTER'"
