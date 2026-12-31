@@ -27,7 +27,7 @@ EOF
 done
 
 require_bins oathtool
-ensure_store
+load_store
 
 BAR_WIDTH=20
 LETTERS=(a b c d e f g h i j k l m n o p q r s t u v w x y z)
@@ -87,7 +87,7 @@ render() {
     printf '[%s]   %-40s  %-10s  %-4s  [%s]\n' \
       "${LETTERS[$idx]}" "$lshow" "$code" "${rem}s" "$bar"
     idx=$((idx+1))
-  done < "$OTP_STORE"
+  done < <(store_lines)
 
   if [[ $capped -eq 1 ]]; then
     printf '(more than 26 entries — narrow with a filter to see the rest)\n'
@@ -139,7 +139,7 @@ copy_by_letter() {
       return 0
     fi
     n=$((n+1))
-  done < "$OTP_STORE"
+  done < <(store_lines)
   printf 'no entry at [%s]' "$letter"
 }
 

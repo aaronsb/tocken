@@ -39,17 +39,25 @@ is all the install you need.
 ```bash
 ln -s "$PWD/legacy/otp" ~/.local/bin/otp
 
-otp show              # print current codes with countdowns
+otp                   # print current codes with countdowns (same as otp show)
 otp show -w           # watch mode, refresh every second
 otp copy <filter>     # copy one code to the clipboard (auto-clears)
 otp reload            # camera preview → enroll QR(s)
 otp clip              # enroll QR from a clipboard image
 otp file <path>       # enroll QR(s) from an image file
 otp expand            # expand Google Authenticator migration blobs
-otp config <sub>      # install / update / wipe / transfer
+otp config <sub>      # install / update / lock / wipe / transfer
 ```
 
-Run `otp` with no arguments for the full usage text.
+Run `otp help` for the full usage text.
+
+By default the seeds sit in a plain-text file, `legacy/secrets.txt`. `otp config lock` encrypts
+them with `age` to a post-quantum hybrid key on a YubiKey, so each `otp` asks for one touch and
+then shows every code. Adding accounts by camera, clipboard or file works the same way, also with
+one touch. Locking also makes a passphrase-protected backup key, for when the YubiKey is lost.
+It needs `age` 1.3+ and `age-plugin-yubikey` 0.6+.
+
+Tests: `bats legacy/tests`
 
 ## v2 — the Rust + Slint app (`crates/`)
 

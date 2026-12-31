@@ -6,9 +6,9 @@ set -euo pipefail
 source "$(dirname "$0")/common.sh"
 
 require_bins zbarimg
-ensure_store
+load_store
 
-tmp="$(mktemp -d)"
+tmp="$(private_tmpdir)"
 trap 'rm -rf "$tmp"' EXIT
 img="$tmp/clip.png"
 

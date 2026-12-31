@@ -1,6 +1,9 @@
 # secrets — never commit these
 secrets.txt
-secrets.txt.bak.*
+secrets.txt.*
+secrets.identity*
+secrets.recipients
+secrets.backup-key.age
 *.secrets
 
 # local machine state

@@ -7,5 +7,5 @@
 set -euo pipefail
 source "$(dirname "$0")/common.sh"
 
-ensure_store
+load_store
 expand_migrations

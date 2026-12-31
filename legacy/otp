@@ -1,6 +1,9 @@
 #!/usr/bin/env bash
 # otp — entry point for the local TOTP store.
 #
+# With no command, otp shows the codes. If the store is locked to a YubiKey
+# (otp config lock), it asks for one touch first.
+#
 # Flows:
 #   otp reload             camera preview + snapshot loop; auto-expands
 #                          Google Authenticator migration blobs at end.
@@ -12,7 +15,8 @@
 #   otp copy <filter>      copy one TOTP code to the clipboard (auto-clears).
 #   otp expand             expand any migration blob(s) in the store
 #                          (camera/clip/file flows run this automatically).
-#   otp config <sub>       lifecycle: install / update / wipe / transfer
+#   otp config <sub>       lifecycle: install / update / lock / wipe / transfer
+#   otp help               print this text.
 #
 # Override defaults with env vars OTP_HOME / OTP_STORE.
 
@@ -42,10 +46,10 @@ case "$cmd" in
   reload)            exec "$OTP_LIB/cmd-reload.sh" "$@" ;;
   clip|clipboard)    exec "$OTP_LIB/cmd-clip.sh"   "$@" ;;
   file|img|image)    exec "$OTP_LIB/cmd-file.sh"   "$@" ;;
-  show|ls|list)      exec "$OTP_LIB/cmd-show.sh"   "$@" ;;
+  ""|show|ls|list)   exec "$OTP_LIB/cmd-show.sh"   "$@" ;;
   copy|cp|yank)      exec "$OTP_LIB/cmd-copy.sh"   "$@" ;;
   expand|decode)     exec "$OTP_LIB/cmd-expand.sh" "$@" ;;
   config|cfg)        exec "$OTP_LIB/cmd-config.sh" "$@" ;;
-  ""|help|-h|--help) usage; exit 0 ;;
+  help|-h|--help)    usage; exit 0 ;;
   *) printf 'unknown command: %s\n\n' "$cmd" >&2; usage >&2; exit 2 ;;
 esac
